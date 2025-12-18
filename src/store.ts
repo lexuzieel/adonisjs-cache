@@ -7,7 +7,7 @@
  * file that was distributed with this source code.
  */
 
-import { bentostore } from 'bentocache'
+import { bentostore } from '@multify/bentocache'
 import { configProvider } from '@adonisjs/core'
 import type { ConfigProvider } from '@adonisjs/core/types'
 import {
@@ -16,7 +16,7 @@ import {
   L1CacheDriver,
   CreateBusDriverResult,
   L2CacheDriver,
-} from 'bentocache/types'
+} from '@multify/bentocache/types'
 
 /**
  * Create a new store

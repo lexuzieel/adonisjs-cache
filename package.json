@@ -1,7 +1,7 @@
 {
-  "name": "@adonisjs/cache",
+  "name": "@multify/adonisjs-cache",
   "description": "Official caching module for AdonisJS framework",
-  "version": "1.3.0",
+  "version": "1.3.0-multify.1",
   "engines": {
     "node": ">=20.6.0"
   },
@@ -72,7 +72,7 @@
     "typescript": "~5.8.3"
   },
   "dependencies": {
-    "bentocache": "^1.5.0"
+    "@multify/bentocache": "^1.5.1"
   },
   "peerDependencies": {
     "@adonisjs/assembler": "^7.0.0",
@@ -108,7 +108,6 @@
     "url": "https://github.com/adonisjs/cache/issues"
   },
   "publishConfig": {
-    "provenance": true,
     "access": "public"
   },
   "prettier": "@adonisjs/prettier-config",

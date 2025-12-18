@@ -7,7 +7,7 @@
  * file that was distributed with this source code.
  */
 
-export * from 'bentocache'
+export * from '@multify/bentocache'
 
 export { store } from './src/store.js'
 export { configure } from './configure.js'

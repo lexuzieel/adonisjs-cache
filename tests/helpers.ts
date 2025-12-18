@@ -8,9 +8,9 @@
  */
 
 import { getActiveTest } from '@japa/runner'
-import { BentoCache, bentostore } from 'bentocache'
-import { redisDriver } from 'bentocache/drivers/redis'
-import { memoryDriver } from 'bentocache/drivers/memory'
+import { BentoCache, bentostore } from '@multify/bentocache'
+import { redisDriver } from '@multify/bentocache/drivers/redis'
+import { memoryDriver } from '@multify/bentocache/drivers/memory'
 import { IgnitorFactory } from '@adonisjs/core/factories'
 import { AppEnvironments } from '@adonisjs/core/types/app'
 import { defineConfig as defineRedisConfig } from '@adonisjs/redis'

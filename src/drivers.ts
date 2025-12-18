@@ -27,7 +27,7 @@ import {
   KyselyConfig,
   OrchidConfig,
   DatabaseConfig,
-} from 'bentocache/types'
+} from '@multify/bentocache/types'
 import { RuntimeException } from '@adonisjs/core/exceptions'
 
 /**
@@ -56,12 +56,12 @@ export const drivers: {
   redis(config) {
     return configProvider.create(async (app) => {
       const redis = await app.container.make('redis')
-      const { redisDriver } = await import('bentocache/drivers/redis')
+      const { redisDriver } = await import('@multify/bentocache/drivers/redis')
 
       const redisConnection = redis.connection(config.connectionName) as any as RedisConnection
       return redisDriver({
         connection: redisConnection.ioConnection,
-        prefix: config.prefix || 'bentocache',
+        prefix: config.prefix || '@multify/bentocache',
       })
     })
   },
@@ -73,7 +73,7 @@ export const drivers: {
   redisBus(config) {
     return configProvider.create(async (app) => {
       const redis = await app.container.make('redis')
-      const { redisBusDriver } = await import('bentocache/drivers/redis')
+      const { redisBusDriver } = await import('@multify/bentocache/drivers/redis')
 
       const redisConnection = redis.connection(config.connectionName) as any as RedisConnection
       return redisBusDriver({
@@ -88,7 +88,7 @@ export const drivers: {
    */
   memory(config) {
     return configProvider.create(async () => {
-      const { memoryDriver } = await import('bentocache/drivers/memory')
+      const { memoryDriver } = await import('@multify/bentocache/drivers/memory')
       return memoryDriver(config)
     })
   },
@@ -113,13 +113,13 @@ export const drivers: {
         )
       }
 
-      const { knexDriver } = await import('bentocache/drivers/knex')
+      const { knexDriver } = await import('@multify/bentocache/drivers/knex')
       return knexDriver({
         connection: db.connection(connectionName).getWriteClient(),
         autoCreateTable: config?.autoCreateTable ?? true,
-        tableName: config?.tableName || 'bentocache',
+        tableName: config?.tableName || '@multify/bentocache',
         pruneInterval: config?.pruneInterval ?? false,
-        prefix: config?.prefix || 'bentocache',
+        prefix: config?.prefix || '@multify/bentocache',
       })
     })
   },
@@ -130,7 +130,7 @@ export const drivers: {
    */
   dynamodb(config) {
     return configProvider.create(async () => {
-      const { dynamoDbDriver } = await import('bentocache/drivers/dynamodb')
+      const { dynamoDbDriver } = await import('@multify/bentocache/drivers/dynamodb')
       return dynamoDbDriver(config)
     })
   },
@@ -140,7 +140,7 @@ export const drivers: {
    */
   file(config) {
     return configProvider.create(async () => {
-      const { fileDriver } = await import('bentocache/drivers/file')
+      const { fileDriver } = await import('@multify/bentocache/drivers/file')
       return fileDriver(config)
     })
   },
@@ -150,7 +150,7 @@ export const drivers: {
    */
   kysely(config) {
     return configProvider.create(async () => {
-      const { kyselyDriver } = await import('bentocache/drivers/kysely')
+      const { kyselyDriver } = await import('@multify/bentocache/drivers/kysely')
       return kyselyDriver(config)
     })
   },
@@ -160,7 +160,7 @@ export const drivers: {
    */
   orchid(config) {
     return configProvider.create(async () => {
-      const { orchidDriver } = await import('bentocache/drivers/orchid')
+      const { orchidDriver } = await import('@multify/bentocache/drivers/orchid')
       return orchidDriver(config)
     })
   },

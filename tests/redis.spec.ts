@@ -33,7 +33,7 @@ test.group('Redis', () => {
     const cache = await app.container.make('cache.manager')
 
     await cache.set({ key: 'foo', value: 'bar' })
-    await redis.set('bentocache:foo', 'bar')
+    await redis.set('@multify/bentocache:foo', 'bar')
 
     const result = await redis.info('clients')
     const connectedClients = result.split('\n')[1].split(':')[1].trim()
@@ -60,7 +60,7 @@ test.group('Redis', () => {
 
     await cache.set({ key: 'foo', value: 'bar' })
 
-    const result = await redis.get('bentocache:foo')
+    const result = await redis.get('@multify/bentocache:foo')
 
     assert.isDefined(result)
     assert.equal(JSON.parse(result!).value, 'bar')
@@ -89,7 +89,7 @@ test.group('Redis', () => {
     const redis = await app.container.make('redis')
     const cache = await app.container.make('cache.manager')
 
-    redis.subscribe('bentocache.notifications:redis', () => assert.isTrue(true))
+    redis.subscribe('@multify/bentocache.notifications:redis', () => assert.isTrue(true))
 
     await setTimeout(200)
     await cache.set({ key: 'foo', value: 'bar' })

@@ -49,9 +49,9 @@ test.group('Database', () => {
 
     const r1 = await db
       .connection('sqlite2')
-      .from('bentocache')
+      .from('@multify/bentocache')
       .select('*')
-      .where('key', 'bentocache:foo')
+      .where('key', '@multify/bentocache:foo')
       .firstOrFail()
 
     const r2 = await cache.get({ key: 'foo' })
@@ -94,9 +94,9 @@ test.group('Database', () => {
 
     const r1 = await db
       .connection('sqlite')
-      .from('bentocache')
+      .from('@multify/bentocache')
       .select('*')
-      .where('key', 'bentocache:foo')
+      .where('key', '@multify/bentocache:foo')
       .firstOrFail()
 
     assert.deepEqual(JSON.parse(r1.value).value, 'bar')
@@ -158,9 +158,9 @@ test.group('Database', () => {
 
       const r1 = await db
         .connection('db')
-        .from('bentocache')
+        .from('@multify/bentocache')
         .select('*')
-        .where('key', 'bentocache:foo')
+        .where('key', '@multify/bentocache:foo')
         .firstOrFail()
 
       assert.deepEqual(JSON.parse(r1.value).value, 'bar')

@@ -7,10 +7,10 @@
  * file that was distributed with this source code.
  */
 
-export * from 'bentocache/types'
+export * from '@multify/bentocache/types'
 
-import type { BentoCache, bentostore } from 'bentocache'
-import type { RawBentoCacheOptions } from 'bentocache/types'
+import type { BentoCache, bentostore } from '@multify/bentocache'
+import type { RawBentoCacheOptions } from '@multify/bentocache/types'
 
 import type { store } from './store.js'
 
@@ -35,7 +35,6 @@ export interface CacheStores {}
 /**
  * The cache service interface registered with the container
  */
-export interface CacheService
-  extends BentoCache<
-    CacheStores extends Record<string, ReturnType<typeof bentostore>> ? CacheStores : never
-  > {}
+export interface CacheService extends BentoCache<
+  CacheStores extends Record<string, ReturnType<typeof bentostore>> ? CacheStores : never
+> {}

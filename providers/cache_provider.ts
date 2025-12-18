@@ -10,7 +10,7 @@
 import type { ApplicationService } from '@adonisjs/core/types'
 
 import { defineConfig } from '../index.js'
-import type { CacheEvents } from 'bentocache/types'
+import type { CacheEvents } from '@multify/bentocache/types'
 import type { CacheService } from '../src/types.js'
 import { defineReplBindings } from '../src/bindings/repl.js'
 import { registerViewBindings } from '../src/bindings/edge.js'
@@ -53,7 +53,7 @@ export default class CacheProvider {
     const cacheConfig = this.app.config.get<ReturnType<typeof defineConfig>>('cache')
 
     this.app.container.singleton('cache.manager', async () => {
-      const { BentoCache } = await import('bentocache')
+      const { BentoCache } = await import('@multify/bentocache')
       const emitter = await this.app.container.make('emitter')
 
       /**
